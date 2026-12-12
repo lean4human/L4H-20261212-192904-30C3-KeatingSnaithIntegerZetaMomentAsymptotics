@@ -24,6 +24,30 @@
           "value": "同一个 Lean 命题固定主项中的算术因子和随机矩阵因子，并将六次矩、八次矩纳入统一的猜想。"
         }
       },
+      "review": {
+        "boundary_cases": "At order zero, the local series retains only its constant term. Both factors are one, and the normalized integral is one at every positive height.",
+        "correspondence": {
+          "conclusion": "The normalized moment is asymptotic to the product of the two leading factors times the natural logarithm raised to the squared order.",
+          "correspondence": "The Euler product converges to a positive number, and the factorial product is positive. Division by their product therefore converts the normalized limit in equation 4 into the ratio limit stated by Lean.",
+          "definitions": "The three Lean definitions give the critical-line average, the prime product of local series factors, and the finite product of factorial ratios.",
+          "hypotheses": "Fix a nonnegative integer order and let the real height tend to positive infinity. Heights above one are eventual. The target adds no arithmetic hypothesis.",
+          "reviewer": "site-review-SCowvJcRVhBdD_bi3CHiNOf0nPqzzuYOQPF1OOaq0lg",
+          "scope": "The target covers the nonnegative integer specialization of the conjecture, with explicit zero order and the sixth and eighth moment instances.",
+          "source_statement": "Keating and Snaith give the normalized limit and arithmetic factor in equations 4 and 5 on printed page 59. Equation 19 on page 61 identifies the conjectural zeta coefficient with the circular unitary ensemble coefficient. Equations 93 and 94 on page 79 give the Barnes G formula and its integer factorial specialization."
+        },
+        "dependencies": "The frozen declaration uses Mathlib for the zeta function, interval integrals, natural number multiset coefficients, products, and asymptotic equivalence. Its integer-order target corresponds to the pinned Formal Conjectures declaration RiemannZetaMoments.moment_isEquivₖ.",
+        "domains": "The order and internal series indices are natural numbers. The outer product ranges over primes. Heights and integral variables are real, and the zeta input is complex.",
+        "evidence": {
+          "audit_sha256": "146fd66de23a9907207dd3aa024d9401a069b209edcb0229cfa11e22e002605c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "94a0d2ac6e8568ac11982c6df18dfddefda3b31de005902b381533d37a1d423e"
+        },
+        "nonvacuity": "For each fixed positive order, the first-order terms cancel in each prime factor. The remaining deviations are summable over primes. The local factors and factorial ratios are positive, so the full comparison function is positive at heights above one.",
+        "preparer": "site-publication-9dcee1090f1d57eba636f7b1fdf7d0959bd06fdd",
+        "reviewer": "site-review-SCowvJcRVhBdD_bi3CHiNOf0nPqzzuYOQPF1OOaq0lg",
+        "source_sha256": "4b31398d4a8beacc636c43c038cc69e9d287811c52d507a8c122083a9da1fe2a",
+        "target_digest": "dfcd4fd2af2b61c0faea85ba379a4dfff52ffc82d524083a3d78a3d0ca79771d"
+      },
       "source": {
         "authors": [
           "J. P. Keating",
@@ -35,7 +59,7 @@
         "revision": "9dcee1090f1d57eba636f7b1fdf7d0959bd06fdd",
         "sha256": "4b31398d4a8beacc636c43c038cc69e9d287811c52d507a8c122083a9da1fe2a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dfcd4fd2af2b61c0faea85ba379a4dfff52ffc82d524083a3d78a3d0ca79771d"
     }
   }
