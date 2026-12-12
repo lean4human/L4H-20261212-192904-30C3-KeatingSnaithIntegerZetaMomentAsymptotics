@@ -26,7 +26,7 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 ## Source or original work
 
-    J. P. Keating and N. C. Snaith, Random Matrix Theory and the Riemann Zeta Function on the Critical Line, Communications in Mathematical Physics 214 (2000), pp. 58, 61 and 79, equations 4, 5, 19 and 94. See also Alain Connes, The Riemann Hypothesis, arXiv version 1 (2026), §3.4.5, pp. 17–18.
+    J. P. Keating and N. C. Snaith, Random Matrix Theory and the Riemann Zeta Function on the Critical Line, Communications in Mathematical Physics 214 (2000), pp. 59, 61 and 79, equations 4, 5, 19 and 94. See also Alain Connes, The Riemann Hypothesis, arXiv version 1 (2026), §3.4.5, pp. 17–18.
 
 ## Definitions and assumptions
 
@@ -36,11 +36,11 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 Authors: J. P. Keating, N. C. Snaith
 
-Location: Keating–Snaith, pages 58, 61 and 79, equations 4, 5, 19 and 94. Integer-order specialization. Connes, section 3.4.5, pages 17–18.
+Location: Keating–Snaith, pages 59, 61 and 79, equations 4, 5, 19 and 94. Integer-order specialization. Connes, section 3.4.5, pages 17–18.
 
 Hardy and Littlewood proved the second moment asymptotic and Ingham proved the fourth. Conrey and Ghosh proposed the sixth-moment constant. Conrey and Gonek proposed the eighth-moment constant. Keating and Snaith derived the random matrix factor and conjectured the zeta moment formula.
 
-Previous manuscript commit: `dd657331e3181d7a49f44b35af5ba5e27c6fc795`
+Previous manuscript commit: `afcfe61c66d0aeb384fc46f8181c997866aa514f`
 
 ## 中文题名
 
@@ -68,4 +68,4 @@ $$
 
 ## 中文来源说明
 
-J. P. Keating 与 N. C. Snaith，《随机矩阵理论与临界线上的黎曼 ζ 函数》，Communications in Mathematical Physics 第 214 卷（2000），第 58、61、79 页，式 4、5、19、94。另见 Alain Connes《黎曼猜想》预印本第 1 版（2026），第 3.4.5 节，第 17–18 页。
+J. P. Keating 与 N. C. Snaith，《随机矩阵理论与临界线上的黎曼 ζ 函数》，Communications in Mathematical Physics 第 214 卷（2000），第 59、61、79 页，式 4、5、19、94。另见 Alain Connes《黎曼猜想》预印本第 1 版（2026），第 3.4.5 节，第 17–18 页。
