@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-192904-30C3-KeatingSnaithIntegerZetaMomentAsymptotics",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every fixed nonnegative integer $k$, the normalized moment of order $2k$ of the Riemann zeta function on the critical line is conjectured to satisfy\n$$\nM_k(T)=\\frac{1}{T}\\int_0^T \\left|\\zeta\\!\\left(\\tfrac12+it\\right)\\right|^{2k}\\,dt\n\\sim a_k f_k (\\log T)^{k^2}\\qquad(T\\to+\\infty).\n$$\nHere the arithmetic factor and the random matrix factor are\n$$\na_k=\\prod_{p\\,\\mathrm{prime}}\\left(1-\\frac1p\\right)^{k^2}\n\\sum_{m=0}^{\\infty}\\binom{m+k-1}{m}^{\\!2}\\frac1{p^m},\n\\qquad\nf_k=\\prod_{j=0}^{k-1}\\frac{j!}{(j+k)!}.\n$$\nIn particular, the predicted sixth and eighth moment asymptotics are $M_3(T)\\sim \\frac{42a_3}{9!}(\\log T)^9$ and $M_4(T)\\sim \\frac{24024a_4}{16!}(\\log T)^{16}$.",
+          "title": "Keating–Snaith conjecture for integer-order moments of the Riemann zeta function",
+          "value": "A single Lean proposition fixes both factors in the leading term and includes the sixth and eighth moments as instances of the same prediction."
+        },
+        "zh": {
+          "statement": "对每个固定的非负整数 $k$，猜想黎曼 ζ 函数在临界线上的 $2k$ 次归一化矩满足\n$$\nM_k(T)=\\frac{1}{T}\\int_0^T \\left|\\zeta\\!\\left(\\tfrac12+it\\right)\\right|^{2k}\\,dt\n\\sim a_k f_k (\\log T)^{k^2}\\qquad(T\\to+\\infty).\n$$\n其中，算术因子和随机矩阵因子分别为\n$$\na_k=\\prod_{p\\,\\mathrm{prime}}\\left(1-\\frac1p\\right)^{k^2}\n\\sum_{m=0}^{\\infty}\\binom{m+k-1}{m}^{\\!2}\\frac1{p^m},\n\\qquad\nf_k=\\prod_{j=0}^{k-1}\\frac{j!}{(j+k)!}.\n$$\n特别地，六次矩和八次矩的预测分别为 $M_3(T)\\sim \\frac{42a_3}{9!}(\\log T)^9$ 和 $M_4(T)\\sim \\frac{24024a_4}{16!}(\\log T)^{16}$。",
+          "title": "黎曼 ζ 函数整数阶矩的 Keating–Snaith 猜想",
+          "value": "同一个 Lean 命题固定主项中的算术因子和随机矩阵因子，并将六次矩、八次矩纳入统一的猜想。"
+        }
+      },
+      "source": {
+        "authors": [
+          "J. P. Keating",
+          "N. C. Snaith"
+        ],
+        "locator": "Keating–Snaith, pages 58, 61 and 79, equations 4, 5, 19 and 94. Integer-order specialization. Connes, section 3.4.5, pages 17–18.",
+        "path": "README.md",
+        "prior_credit": "Hardy and Littlewood proved the second moment asymptotic and Ingham proved the fourth. Conrey and Ghosh proposed the sixth-moment constant. Conrey and Gonek proposed the eighth-moment constant. Keating and Snaith derived the random matrix factor and conjectured the zeta moment formula.",
+        "revision": "dd657331e3181d7a49f44b35af5ba5e27c6fc795",
+        "sha256": "9871411a1b48a4b7ca371489bd78b8b051b949b2bae94be6df8488b79d0cbe10"
+      },
+      "state": "preparing",
+      "target_digest": "dfcd4fd2af2b61c0faea85ba379a4dfff52ffc82d524083a3d78a3d0ca79771d"
+    }
+  }
 }
