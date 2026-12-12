@@ -1,0 +1,142 @@
+{
+  "clauses": [
+    {
+      "excerpt": "M_k(T)=\\frac{1}{T}\\int_0^T \\left|\\zeta\\!\\left(\\tfrac12+it\\right)\\right|^{2k}\\,dt",
+      "id": "normalized-moment-en",
+      "lean_fragment": "noncomputable def zetaCriticalLineMoment (k : ℕ) (T : ℝ) : ℝ :=\n  (1 / T) * ∫ t in (0 : ℝ)..T, ‖riemannZeta (1 / 2 + I * t)‖ ^ (2 * k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "M_k(T)=\\frac{1}{T}\\int_0^T \\left|\\zeta\\!\\left(\\tfrac12+it\\right)\\right|^{2k}\\,dt",
+      "id": "normalized-moment-zh",
+      "lean_fragment": "noncomputable def zetaCriticalLineMoment (k : ℕ) (T : ℝ) : ℝ :=\n  (1 / T) * ∫ t in (0 : ℝ)..T, ‖riemannZeta (1 / 2 + I * t)‖ ^ (2 * k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every fixed nonnegative integer $k$, the normalized moment of order $2k$ of the Riemann zeta function on the critical line is conjectured to satisfy\n$$\nM_k(T)=\\frac{1}{T}\\int_0^T \\left|\\zeta\\!\\left(\\tfrac12+it\\right)\\right|^{2k}\\,dt\n\\sim a_k f_k (\\log T)^{k^2}\\qquad(T\\to+\\infty).\n$$",
+      "id": "asymptotic-equivalence-en",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ, zetaCriticalLineMoment k ~[atTop] fun T ↦\n    (zetaMomentArithmeticFactor k * zetaMomentRandomMatrixFactor k) *\n      T.log ^ (k ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个固定的非负整数 $k$，猜想黎曼 ζ 函数在临界线上的 $2k$ 次归一化矩满足\n$$\nM_k(T)=\\frac{1}{T}\\int_0^T \\left|\\zeta\\!\\left(\\tfrac12+it\\right)\\right|^{2k}\\,dt\n\\sim a_k f_k (\\log T)^{k^2}\\qquad(T\\to+\\infty).\n$$",
+      "id": "asymptotic-equivalence-zh",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ, zetaCriticalLineMoment k ~[atTop] fun T ↦\n    (zetaMomentArithmeticFactor k * zetaMomentRandomMatrixFactor k) *\n      T.log ^ (k ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_k=\\prod_{p\\,\\mathrm{prime}}\\left(1-\\frac1p\\right)^{k^2}\n\\sum_{m=0}^{\\infty}\\binom{m+k-1}{m}^{\\!2}\\frac1{p^m},",
+      "id": "arithmetic-factor-en",
+      "lean_fragment": "noncomputable def zetaMomentArithmeticFactor (k : ℕ) : ℝ :=\n  ∏' p : Nat.Primes, (1 - 1 / ((p : ℕ) : ℝ)) ^ (k ^ 2) *\n    ∑' m : ℕ, (k.multichoose m : ℝ) ^ 2 / ((p : ℕ) : ℝ) ^ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_k=\\prod_{p\\,\\mathrm{prime}}\\left(1-\\frac1p\\right)^{k^2}\n\\sum_{m=0}^{\\infty}\\binom{m+k-1}{m}^{\\!2}\\frac1{p^m},",
+      "id": "arithmetic-factor-zh",
+      "lean_fragment": "noncomputable def zetaMomentArithmeticFactor (k : ℕ) : ℝ :=\n  ∏' p : Nat.Primes, (1 - 1 / ((p : ℕ) : ℝ)) ^ (k ^ 2) *\n    ∑' m : ℕ, (k.multichoose m : ℝ) ^ 2 / ((p : ℕ) : ℝ) ^ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "f_k=\\prod_{j=0}^{k-1}\\frac{j!}{(j+k)!}.",
+      "id": "random-matrix-factor-en",
+      "lean_fragment": "noncomputable def zetaMomentRandomMatrixFactor (k : ℕ) : ℝ :=\n  ∏ j ∈ Finset.range k, (j ! : ℝ) / (j + k) !",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "f_k=\\prod_{j=0}^{k-1}\\frac{j!}{(j+k)!}.",
+      "id": "random-matrix-factor-zh",
+      "lean_fragment": "noncomputable def zetaMomentRandomMatrixFactor (k : ℕ) : ℝ :=\n  ∏ j ∈ Finset.range k, (j ! : ℝ) / (j + k) !",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix $k\\in\\mathbb{Z}_{\\ge0}$ and let the real parameter $T>1$ tend to $+\\infty$. The symbol $\\sim$ denotes asymptotic equivalence. For $k=0$, the multiset coefficient in the Euler product is one at $m=0$ and zero for $m>0$, and the empty product is one, so $a_0=f_0=1$. The conjecture is unconditional.",
+      "id": "domain-and-zero-order-en",
+      "lean_fragment": "noncomputable def zetaCriticalLineMoment (k : ℕ) (T : ℝ) : ℝ :=\n  (1 / T) * ∫ t in (0 : ℝ)..T, ‖riemannZeta (1 / 2 + I * t)‖ ^ (2 * k)\n\nnoncomputable def zetaMomentArithmeticFactor (k : ℕ) : ℝ :=\n  ∏' p : Nat.Primes, (1 - 1 / ((p : ℕ) : ℝ)) ^ (k ^ 2) *\n    ∑' m : ℕ, (k.multichoose m : ℝ) ^ 2 / ((p : ℕ) : ℝ) ^ m\n\nnoncomputable def zetaMomentRandomMatrixFactor (k : ℕ) : ℝ :=\n  ∏ j ∈ Finset.range k, (j ! : ℝ) / (j + k) !\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, zetaCriticalLineMoment k ~[atTop] fun T ↦\n    (zetaMomentArithmeticFactor k * zetaMomentRandomMatrixFactor k) *\n      T.log ^ (k ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "固定 $k\\in\\mathbb{Z}_{\\ge0}$，让实参数 $T>1$ 趋于 $+\\infty$。符号 $\\sim$ 表示渐近等价。$k=0$ 时，欧拉乘积内的可重组合系数在 $m=0$ 处为一、在 $m>0$ 时为零。空乘积为一，因此 $a_0=f_0=1$。猜想不以黎曼猜想为前提。",
+      "id": "domain-and-zero-order-zh",
+      "lean_fragment": "noncomputable def zetaCriticalLineMoment (k : ℕ) (T : ℝ) : ℝ :=\n  (1 / T) * ∫ t in (0 : ℝ)..T, ‖riemannZeta (1 / 2 + I * t)‖ ^ (2 * k)\n\nnoncomputable def zetaMomentArithmeticFactor (k : ℕ) : ℝ :=\n  ∏' p : Nat.Primes, (1 - 1 / ((p : ℕ) : ℝ)) ^ (k ^ 2) *\n    ∑' m : ℕ, (k.multichoose m : ℝ) ^ 2 / ((p : ℕ) : ℝ) ^ m\n\nnoncomputable def zetaMomentRandomMatrixFactor (k : ℕ) : ℝ :=\n  ∏ j ∈ Finset.range k, (j ! : ℝ) / (j + k) !\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, zetaCriticalLineMoment k ~[atTop] fun T ↦\n    (zetaMomentArithmeticFactor k * zetaMomentRandomMatrixFactor k) *\n      T.log ^ (k ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In particular, the predicted sixth and eighth moment asymptotics are $M_3(T)\\sim \\frac{42a_3}{9!}(\\log T)^9$ and $M_4(T)\\sim \\frac{24024a_4}{16!}(\\log T)^{16}$.",
+      "id": "sixth-and-eighth-moments-en",
+      "lean_fragment": "noncomputable def zetaMomentArithmeticFactor (k : ℕ) : ℝ :=\n  ∏' p : Nat.Primes, (1 - 1 / ((p : ℕ) : ℝ)) ^ (k ^ 2) *\n    ∑' m : ℕ, (k.multichoose m : ℝ) ^ 2 / ((p : ℕ) : ℝ) ^ m\n\nnoncomputable def zetaMomentRandomMatrixFactor (k : ℕ) : ℝ :=\n  ∏ j ∈ Finset.range k, (j ! : ℝ) / (j + k) !\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, zetaCriticalLineMoment k ~[atTop] fun T ↦\n    (zetaMomentArithmeticFactor k * zetaMomentRandomMatrixFactor k) *\n      T.log ^ (k ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "特别地，六次矩和八次矩的预测分别为 $M_3(T)\\sim \\frac{42a_3}{9!}(\\log T)^9$ 和 $M_4(T)\\sim \\frac{24024a_4}{16!}(\\log T)^{16}$。",
+      "id": "sixth-and-eighth-moments-zh",
+      "lean_fragment": "noncomputable def zetaMomentArithmeticFactor (k : ℕ) : ℝ :=\n  ∏' p : Nat.Primes, (1 - 1 / ((p : ℕ) : ℝ)) ^ (k ^ 2) *\n    ∑' m : ℕ, (k.multichoose m : ℝ) ^ 2 / ((p : ℕ) : ℝ) ^ m\n\nnoncomputable def zetaMomentRandomMatrixFactor (k : ℕ) : ℝ :=\n  ∏ j ∈ Finset.range k, (j ! : ℝ) / (j + k) !\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, zetaCriticalLineMoment k ~[atTop] fun T ↦\n    (zetaMomentArithmeticFactor k * zetaMomentRandomMatrixFactor k) *\n      T.log ^ (k ^ 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9dcee1090f1d57eba636f7b1fdf7d0959bd06fdd",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition combines the normalized critical line integral with an arithmetic factor over primes and a finite product of factorial ratios. It covers every nonnegative integer order and recovers the sixth and eighth moment predictions by specialization.",
+      "credit": "Hardy and Littlewood established the second moment asymptotic, and Ingham established the fourth. Conrey and Ghosh predicted the sixth moment constant, and Conrey and Gonek predicted the eighth. Keating and Snaith computed the leading coefficient for the circular unitary ensemble and conjectured the corresponding zeta moment formula.",
+      "motivation": "Moments measure how large values of the Riemann zeta function contribute to averages along the critical line. The conjecture predicts the growth rate and leading constant for every even moment, including the sixth and eighth.",
+      "statement": "For every fixed nonnegative integer $k$, the normalized moment of order $2k$ of the Riemann zeta function on the critical line is conjectured to satisfy\n$$\nM_k(T)=\\frac{1}{T}\\int_0^T \\left|\\zeta\\!\\left(\\tfrac12+it\\right)\\right|^{2k}\\,dt\n\\sim a_k f_k (\\log T)^{k^2}\\qquad(T\\to+\\infty).\n$$\nHere the arithmetic factor and the random matrix factor are\n$$\na_k=\\prod_{p\\,\\mathrm{prime}}\\left(1-\\frac1p\\right)^{k^2}\n\\sum_{m=0}^{\\infty}\\binom{m+k-1}{m}^{\\!2}\\frac1{p^m},\n\\qquad\nf_k=\\prod_{j=0}^{k-1}\\frac{j!}{(j+k)!}.\n$$\nIn particular, the predicted sixth and eighth moment asymptotics are $M_3(T)\\sim \\frac{42a_3}{9!}(\\log T)^9$ and $M_4(T)\\sim \\frac{24024a_4}{16!}(\\log T)^{16}$.",
+      "title": "Keating–Snaith conjecture for integer-order moments of the Riemann zeta function"
+    },
+    "zh": {
+      "contribution": "Lean 命题将临界线上的归一化积分与遍及素数的算术因子和阶乘比值的有限乘积结合起来，覆盖所有非负整数阶。取相应的阶数便得到六次矩和八次矩的预测。",
+      "credit": "哈代和利特尔伍德证明了二次矩的渐近式，英厄姆证明了四次矩的渐近式。康雷和戈什预测了六次矩常数，康雷和戈内克预测了八次矩常数。基廷和斯奈思求出了圆酉系综的首项系数，并提出相应的泽塔函数矩猜想。",
+      "motivation": "矩反映黎曼泽塔函数在临界线上的大值如何影响平均值。这个猜想预测所有偶次矩的增长速度和主项常数，其中包括六次矩和八次矩。",
+      "statement": "对每个固定的非负整数 $k$，猜想黎曼 ζ 函数在临界线上的 $2k$ 次归一化矩满足\n$$\nM_k(T)=\\frac{1}{T}\\int_0^T \\left|\\zeta\\!\\left(\\tfrac12+it\\right)\\right|^{2k}\\,dt\n\\sim a_k f_k (\\log T)^{k^2}\\qquad(T\\to+\\infty).\n$$\n其中，算术因子和随机矩阵因子分别为\n$$\na_k=\\prod_{p\\,\\mathrm{prime}}\\left(1-\\frac1p\\right)^{k^2}\n\\sum_{m=0}^{\\infty}\\binom{m+k-1}{m}^{\\!2}\\frac1{p^m},\n\\qquad\nf_k=\\prod_{j=0}^{k-1}\\frac{j!}{(j+k)!}.\n$$\n特别地，六次矩和八次矩的预测分别为 $M_3(T)\\sim \\frac{42a_3}{9!}(\\log T)^9$ 和 $M_4(T)\\sim \\frac{24024a_4}{16!}(\\log T)^{16}$。",
+      "title": "黎曼 ζ 函数整数阶矩的 Keating–Snaith 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-192904-30C3-KeatingSnaithIntegerZetaMomentAsymptotics",
+  "review_scope": {
+    "boundary_cases": "At order zero, the local series retains only its constant term. Both factors are one, and the normalized integral is one at every positive height.",
+    "correspondence": {
+      "conclusion": "The normalized moment is asymptotic to the product of the two leading factors times the natural logarithm raised to the squared order.",
+      "correspondence": "The Euler product converges to a positive number, and the factorial product is positive. Division by their product therefore converts the normalized limit in equation 4 into the ratio limit stated by Lean.",
+      "definitions": "The three Lean definitions give the critical-line average, the prime product of local series factors, and the finite product of factorial ratios.",
+      "hypotheses": "Fix a nonnegative integer order and let the real height tend to positive infinity. Heights above one are eventual. The target adds no arithmetic hypothesis.",
+      "reviewer": "site-review-SCowvJcRVhBdD_bi3CHiNOf0nPqzzuYOQPF1OOaq0lg",
+      "scope": "The target covers the nonnegative integer specialization of the conjecture, with explicit zero order and the sixth and eighth moment instances.",
+      "source_statement": "Keating and Snaith give the normalized limit and arithmetic factor in equations 4 and 5 on printed page 59. Equation 19 on page 61 identifies the conjectural zeta coefficient with the circular unitary ensemble coefficient. Equations 93 and 94 on page 79 give the Barnes G formula and its integer factorial specialization."
+    },
+    "dependencies": "The frozen declaration uses Mathlib for the zeta function, interval integrals, natural number multiset coefficients, products, and asymptotic equivalence. Its integer-order target corresponds to the pinned Formal Conjectures declaration RiemannZetaMoments.moment_isEquivₖ.",
+    "domains": "The order and internal series indices are natural numbers. The outer product ranges over primes. Heights and integral variables are real, and the zeta input is complex.",
+    "nonvacuity": "For each fixed positive order, the first-order terms cancel in each prime factor. The remaining deviations are summable over primes. The local factors and factorial ratios are positive, so the full comparison function is positive at heights above one.",
+    "preparer": "site-publication-9dcee1090f1d57eba636f7b1fdf7d0959bd06fdd",
+    "reviewer": "site-review-SCowvJcRVhBdD_bi3CHiNOf0nPqzzuYOQPF1OOaq0lg",
+    "source_sha256": "4b31398d4a8beacc636c43c038cc69e9d287811c52d507a8c122083a9da1fe2a",
+    "target_digest": "dfcd4fd2af2b61c0faea85ba379a4dfff52ffc82d524083a3d78a3d0ca79771d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "J. P. Keating",
+      "N. C. Snaith"
+    ],
+    "locator": "Keating–Snaith, pages 59, 61 and 79, equations 4, 5, 19 and 94. Integer-order specialization. Connes, section 3.4.5, pages 17–18.",
+    "path": "README.md",
+    "prior_credit": "Hardy and Littlewood proved the second moment asymptotic and Ingham proved the fourth. Conrey and Ghosh proposed the sixth-moment constant. Conrey and Gonek proposed the eighth-moment constant. Keating and Snaith derived the random matrix factor and conjectured the zeta moment formula.",
+    "revision": "9dcee1090f1d57eba636f7b1fdf7d0959bd06fdd",
+    "sha256": "4b31398d4a8beacc636c43c038cc69e9d287811c52d507a8c122083a9da1fe2a"
+  },
+  "source_digest": "4b31398d4a8beacc636c43c038cc69e9d287811c52d507a8c122083a9da1fe2a",
+  "sources": {
+    "README.md": {
+      "sha256": "4b31398d4a8beacc636c43c038cc69e9d287811c52d507a8c122083a9da1fe2a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nopen Complex Filter Real\nopen scoped Asymptotics BigOperators Nat\n\nnoncomputable def zetaCriticalLineMoment (k : ℕ) (T : ℝ) : ℝ :=\n  (1 / T) * ∫ t in (0 : ℝ)..T, ‖riemannZeta (1 / 2 + I * t)‖ ^ (2 * k)\n\nnoncomputable def zetaMomentArithmeticFactor (k : ℕ) : ℝ :=\n  ∏' p : Nat.Primes, (1 - 1 / ((p : ℕ) : ℝ)) ^ (k ^ 2) *\n    ∑' m : ℕ, (k.multichoose m : ℝ) ^ 2 / ((p : ℕ) : ℝ) ^ m\n\nnoncomputable def zetaMomentRandomMatrixFactor (k : ℕ) : ℝ :=\n  ∏ j ∈ Finset.range k, (j ! : ℝ) / (j + k) !\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, zetaCriticalLineMoment k ~[atTop] fun T ↦\n    (zetaMomentArithmeticFactor k * zetaMomentRandomMatrixFactor k) *\n      T.log ^ (k ^ 2)\n",
+    "state": "preparing",
+    "target_digest": "dfcd4fd2af2b61c0faea85ba379a4dfff52ffc82d524083a3d78a3d0ca79771d"
+  },
+  "target_id": "proposition"
+}
