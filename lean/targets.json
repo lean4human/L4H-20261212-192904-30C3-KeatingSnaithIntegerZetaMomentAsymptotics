@@ -32,8 +32,8 @@
         "locator": "Keating–Snaith, pages 58, 61 and 79, equations 4, 5, 19 and 94. Integer-order specialization. Connes, section 3.4.5, pages 17–18.",
         "path": "README.md",
         "prior_credit": "Hardy and Littlewood proved the second moment asymptotic and Ingham proved the fourth. Conrey and Ghosh proposed the sixth-moment constant. Conrey and Gonek proposed the eighth-moment constant. Keating and Snaith derived the random matrix factor and conjectured the zeta moment formula.",
-        "revision": "dd657331e3181d7a49f44b35af5ba5e27c6fc795",
-        "sha256": "9871411a1b48a4b7ca371489bd78b8b051b949b2bae94be6df8488b79d0cbe10"
+        "revision": "afcfe61c66d0aeb384fc46f8181c997866aa514f",
+        "sha256": "d1a7ae9979e5ed8699696c721ac09580c675eb362d8c3f02a36bf36787ef2d05"
       },
       "state": "preparing",
       "target_digest": "dfcd4fd2af2b61c0faea85ba379a4dfff52ffc82d524083a3d78a3d0ca79771d"
